@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="manifest" href="/static/manifest.json">
+    <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
     <title>Painel do Gerente - Assistência Técnica</title>
     <style>
         * {
@@ -242,7 +245,7 @@
             <span class="badge-role">Painel do Gerente</span>
         </div>
         <div class="user-actions">
-            <a href="{% url 'login' %}">Sair</a>
+            <a href="{% url 'login_usuarios' %}">Sair</a>
         </div>
     </header>
 
@@ -255,7 +258,7 @@
         {% endif %}
 
         <!-- SEÇÃO 1: GERENCIAMENTO DE PEÇAS (PRODUTOS) E SERVIÇOS -->
-        <div class="section-title">📦 1. Gerenciamento de Peças e Serviços (CRUD)</div>
+        <div class="section-title">📦 1. Gerenciamento de Peças e Serviços</div>
         <div class="grid-forms">
             <!-- Adicionar Produto (Peça) -->
             <div class="card">
@@ -576,5 +579,12 @@
 
     </div>
 
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js');
+            });
+        }
+    </script>
 </body>
 </html>

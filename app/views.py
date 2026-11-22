@@ -3,6 +3,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_exempt
+from django.http import JsonResponse, HttpResponse
 from django.shortcuts import render, redirect
 from .models import (
     Cliente,
@@ -338,6 +339,25 @@ def painel_gerente(request):
         'mensagem': mensagem,
     }
     return render(request, 'painel_gerente.html', contexto)
+
+
+def pwa_manifest(request):
+    import os
+    from django.conf import settings
+    caminho = os.path.join(settings.BASE_DIR, 'app', 'static', 'manifest.json')
+    with open(caminho, 'r', encoding='utf-8') as f:
+        return HttpResponse(f.read(), content_type="application/manifest+json")
+
+
+def pwa_service_worker(request):
+    import os
+    from django.conf import settings
+    caminho = os.path.join(settings.BASE_DIR, 'app', 'static', 'sw.js')
+    with open(caminho, 'r', encoding='utf-8') as f:
+        response = HttpResponse(f.read(), content_type="application/javascript")
+        response['Service-Worker-Allowed'] = '/'
+        return response
+
 
 
 
