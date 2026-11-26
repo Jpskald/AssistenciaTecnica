@@ -124,13 +124,15 @@ def painel_atendente(request):
             peca_obj = peca.objects.get(id=request.POST.get('peca_id'))
             quantidade = int(request.POST.get('quantidade', 1))
             data_venda = request.POST.get('data_venda') or datetime.date.today()
-            venda_criada = atendente_obj.RegistrarVenda(
-                peca_obj=peca_obj,
-                quantidade=quantidade,
-                data=data_venda,
-                vendedor=atendente_obj,
-            )
-            mensagem = f"Venda de {quantidade}x {peca_obj.Nome} (R$ {venda_criada.Valor:.2f}) registrada e estoque atualizado!"
+            try:
+                venda_criada = atendente_obj.RegistrarVenda(
+                    peca_obj=peca_obj,
+                    quantidade=quantidade,
+                    data=data_venda,
+                )
+                mensagem = f"Venda de {quantidade}x {peca_obj.Nome} (R$ {venda_criada.Valor:.2f}) registrada e estoque atualizado!"
+            except ValueError as e:
+                mensagem = f"Erro ao registrar venda: {e}"
 
         elif acao == 'fechar_os_pagamento':
             os_obj = OrdemServico.objects.get(id=request.POST.get('os_id'))

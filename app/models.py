@@ -134,11 +134,13 @@ class Atendente(Usuario):
     def CadastrarAparelho(self, nome, marca, modelo, cliente, descricao):
         novo_aparelho = Aparelho(nome=nome, marca=marca, modelo=modelo, cliente=cliente, descricao=descricao)
         novo_aparelho.save()
-    def RegistrarVenda(self, peca_obj, quantidade, data, vendedor):
+    def RegistrarVenda(self, peca_obj, quantidade, data):
+        if peca_obj.Qtde_estoque < quantidade:
+            raise ValueError("Estoque insuficiente")
         peca_obj.Qtde_estoque = peca_obj.Qtde_estoque - quantidade
         peca_obj.save()
         valor_total = peca_obj.Preco * quantidade
-        nova_venda = venda(Valor=valor_total, DataVenda=data, Vendedor=vendedor)
+        nova_venda = venda(Valor=valor_total, DataVenda=data, Vendedor=self)
         nova_venda.save()
         return nova_venda
     def FecharOSpagamento(self, valor, parcelas, tipopagamento, OrdemServico):
