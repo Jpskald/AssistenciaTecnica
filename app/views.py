@@ -79,6 +79,8 @@ def login_usuarios(request):
     return render(request, 'login_usuarios.html', {'erro': erro})
 
 
+@never_cache
+@csrf_exempt
 def painel_atendente(request):
     mensagem = None
     # Pega o atendente logado ou o primeiro atendente cadastrado para chamar os métodos:
@@ -161,6 +163,8 @@ def painel_atendente(request):
     return render(request, 'painel_atendente.html', contexto)
 
 
+@never_cache
+@csrf_exempt
 def painel_cliente(request):
     mensagem = None
     cliente_obj = None
@@ -192,6 +196,8 @@ def painel_cliente(request):
     return render(request, 'painel_cliente.html', contexto)
 
 
+@never_cache
+@csrf_exempt
 def painel_tecnico(request):
     mensagem = None
     tecnico_obj = tecnico.objects.first()
@@ -250,6 +256,8 @@ def painel_tecnico(request):
     return render(request, 'painel_tecnico.html', contexto)
 
 
+@never_cache
+@csrf_exempt
 def painel_gerente(request):
     mensagem = None
     gerente_obj = Gerente.objects.first()
